@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 ¡Feliz Cumpleaños, DANY! 🎂</title>
+
+<!-- Tipografías: display elegante, manuscrita para la carta, y cuerpo suave -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --rosa-pastel:#ffd6e8;
+  --rosa-fuerte:#ff9ec4;
+  --lila:#d9c2f0;
+  --lila-suave:#efe3fb;
+  --melocoton:#ffd9b8;
+  --dorado:#e8b84b;
+  --dorado-suave:#f6dd9c;
+  --blanco:#fffaf6;
+  --texto:#5b3a52;
+  --sombra: rgba(150,90,130,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Quicksand', sans-serif;
+  color:var(--texto);
+  background:linear-gradient(160deg,var(--lila-suave) 0%, var(--rosa-pastel) 45%, var(--melocoton) 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+h1,h2,h3{font-family:'Cormorant Garamond', serif;}
+
+
+.fondo-decorativo{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.elemento-flotante{
+  position:absolute;
+  opacity:0.55;
+  animation:flotar 12s ease-in-out infinite;
+  filter:drop-shadow(0 4px 6px var(--sombra));
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-40px) rotate(8deg);}
+}
+
+.brillo{
+  position:absolute;
+  width:6px;height:6px;
+  background:var(--dorado-suave);
+  border-radius:50%;
+  box-shadow:0 0 8px 2px var(--dorado-suave);
+  animation:parpadeo 3s ease-in-out infinite;
+}
+
+@keyframes parpadeo{
+  0%,100%{opacity:0.2; transform:scale(0.8);}
+  50%{opacity:1; transform:scale(1.3);}
+}
+
+#contenedor-confeti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  overflow:hidden;
+}
+
+.pieza-confeti{
+  position:absolute;
+  top:-20px;
+  border-radius:2px;
+  animation-name:caer-confeti;
+  animation-timing-function:linear;
+}
+
+@keyframes caer-confeti{
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(110vh) rotate(720deg); opacity:0.9;}
+}
+
+
+#contenedor-corazones{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:998;
+  overflow:hidden;
+}
+
+.corazon-flotante{
+  position:absolute;
+  bottom:-40px;
+  animation-name:subir-corazon;
+  animation-timing-function:ease-in;
+  opacity:0.9;
+}
+
+@keyframes subir-corazon{
+  0%{transform:translateY(0) scale(0.6); opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.1); opacity:0;}
+}
+
+
+.hero{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem 1.2rem;
+}
+
+.titulo-principal{
+  font-size:clamp(2.1rem, 6vw, 4.2rem);
+  font-weight:700;
+  background:linear-gradient(90deg, var(--rosa-fuerte), var(--dorado), var(--lila));
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:aparecer-titulo 1.6s ease-out both, brillo-texto 5s linear infinite;
+  letter-spacing:1px;
+}
+
+@keyframes aparecer-titulo{
+  0%{opacity:0; transform:scale(0.85) translateY(20px);}
+  100%{opacity:1; transform:scale(1) translateY(0);}
+}
+
+@keyframes brillo-texto{
+  0%{background-position:0% center;}
+  100%{background-position:200% center;}
+}
+
+.subtitulo{
+  margin-top:1rem;
+  font-size:clamp(1rem, 2.2vw, 1.3rem);
+  color:var(--texto);
+  opacity:0;
+  animation:aparecer-titulo 1.6s ease-out 0.6s forwards;
+}
+
+.flecha-scroll{
+  margin-top:3rem;
+  font-size:1.8rem;
+  animation:rebote 2s ease-in-out infinite;
+  opacity:0.7;
+}
+
+@keyframes rebote{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(12px);}
+}
+
+
+.seccion{
+  position:relative;
+  z-index:1;
+  padding:4rem 1.2rem;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.titulo-seccion{
+  text-align:center;
+  font-size:clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom:2.5rem;
+  color:var(--rosa-fuerte);
+}
+
+.escena-carta{
+  display:flex;
+  justify-content:center;
+  perspective:1800px;
+  min-height:420px;
+}
+
+.sobre{
+  position:relative;
+  width:320px;
+  max-width:88vw;
+  height:220px;
+  cursor:pointer;
+  transition:transform 0.4s ease;
+}
+
+.sobre:hover{transform:translateY(-6px);}
+
+.sobre-cuerpo{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(160deg, var(--blanco), var(--rosa-pastel));
+  border-radius:10px;
+  box-shadow:0 20px 40px var(--sombra);
+  overflow:visible;
+}
+
+.sobre-solapa{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:50%;
+  background:linear-gradient(160deg, var(--rosa-fuerte), var(--lila));
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top;
+  transition:transform 1s cubic-bezier(.6,-0.2,.3,1.3);
+  z-index:5;
+  border-radius:10px 10px 0 0;
+}
+
+.sobre.abierto .sobre-solapa{
+  transform:rotateX(180deg);
+}
+
+.sobre-sello{
+  position:absolute;
+  top:38%; left:50%;
+  transform:translate(-50%,-50%);
+  width:56px; height:56px;
+  background:var(--dorado);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.6rem;
+  box-shadow:0 4px 10px var(--sombra);
+  z-index:6;
+  transition:opacity 0.5s ease;
+}
+
+.sobre.abierto .sobre-sello{opacity:0; pointer-events:none;}
+
+.pista-clic{
+  text-align:center;
+  margin-top:1rem;
+  font-size:0.95rem;
+  opacity:0.75;
+  animation:parpadeo-suave 2s ease-in-out infinite;
+}
+
+@keyframes parpadeo-suave{
+  0%,100%{opacity:0.5;}
+  50%{opacity:0.9;}
+}
+
+.carta-papel{
+  position:absolute;
+  left:50%;
+  bottom:6%;
+  transform:translate(-50%, 0) scale(0.9);
+  width:290px;
+  max-width:85vw;
+  min-height:340px;
+  background:var(--blanco);
+  border-radius:8px;
+  box-shadow:0 25px 45px var(--sombra);
+  padding:1.8rem 1.5rem;
+  opacity:0;
+  z-index:4;
+  transition:transform 1s cubic-bezier(.2,.9,.3,1.2) 0.3s, opacity 0.8s ease 0.3s;
+}
+
+.sobre.abierto ~ .carta-papel,
+.sobre.abierto .carta-papel{
+  opacity:1;
+  transform:translate(-50%, -230px) scale(1);
+}
+
+.carta-texto{
+  font-family:'Dancing Script', cursive;
+  font-size:1.35rem;
+  line-height:1.7;
+  color:var(--texto);
+  opacity:0;
+  transition:opacity 1.2s ease 0.9s;
+}
+
+.sobre.abierto .carta-texto{opacity:1;}
+
+.carta-firma{
+  display:block;
+  margin-top:1rem;
+  text-align:right;
+  font-weight:700;
+  color:var(--rosa-fuerte);
+}
+
+.corazoncito{
+  display:inline-block;
+  animation:latido 1.4s ease-in-out infinite;
+}
+
+@keyframes latido{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+
+.zona-boton{
+  text-align:center;
+  margin-top:3rem;
+}
+
+.boton-sorpresa{
+  font-family:'Quicksand', sans-serif;
+  font-weight:700;
+  font-size:1.15rem;
+  padding:1rem 2.4rem;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(90deg, var(--rosa-fuerte), var(--dorado));
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 12px 24px var(--sombra);
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-sorpresa::before{
+  content:"";
+  position:absolute;
+  top:0; left:-75%;
+  width:50%; height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform:skewX(-25deg);
+  transition:left 0.6s ease;
+}
+
+.boton-sorpresa:hover::before{left:130%;}
+
+.boton-sorpresa:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 18px 30px var(--sombra);
+}
+
+.mensaje-grande{
+  max-width:700px;
+  margin:2.5rem auto 0;
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.3rem, 3vw, 1.9rem);
+  color:var(--texto);
+  background:rgba(255,255,255,0.6);
+  border-radius:18px;
+  padding:2rem;
+  box-shadow:0 15px 35px var(--sombra);
+  opacity:0;
+  transform:scale(0.9);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+
+.mensaje-grande.visible{
+  opacity:1;
+  transform:scale(1);
+}
+
+
+.reproductor{
+  max-width:420px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.65);
+  border-radius:20px;
+  padding:1.5rem;
+  box-shadow:0 15px 35px var(--sombra);
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.btn-musica{
+  width:50px; height:50px;
+  border-radius:50%;
+  border:none;
+  background:linear-gradient(135deg, var(--rosa-fuerte), var(--lila));
+  color:#fff;
+  font-size:1.2rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.25s ease;
+}
+
+.btn-musica:hover{transform:scale(1.08);}
+
+.control-volumen{
+  flex:1;
+  min-width:120px;
+  accent-color:var(--rosa-fuerte);
+}
+
+.nota-musica{
+  font-size:0.85rem;
+  opacity:0.7;
+  text-align:center;
+  width:100%;
+}
+.galeria{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+  gap:1.5rem;
+}
+
+.tarjeta-foto{
+  position:relative;
+  aspect-ratio:1/1;
+  background:linear-gradient(150deg, var(--lila-suave), var(--rosa-pastel));
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 12px 25px var(--sombra);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:0.5rem;
+  color:var(--texto);
+  transition:transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tarjeta-foto img{
+  width:100%; height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+}
+
+.tarjeta-foto:hover{
+  transform:translateY(-8px) rotate(-1deg) scale(1.03);
+  box-shadow:0 20px 40px var(--sombra);
+}
+
+.tarjeta-foto .icono-mas{
+  font-size:2rem;
+  opacity:0.6;
+}
+
+.tarjeta-foto .etiqueta{
+  font-size:0.85rem;
+  opacity:0.7;
+}
+
+.contador{
+  text-align:center;
+  background:rgba(255,255,255,0.55);
+  border-radius:20px;
+  padding:2rem 1.5rem;
+  box-shadow:0 15px 35px var(--sombra);
+  max-width:520px;
+  margin:0 auto;
+}
+
+.contador p.etiqueta-contador{
+  font-size:0.95rem;
+  opacity:0.75;
+  margin-bottom:0.8rem;
+}
+
+.digitos-contador{
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.6rem, 5vw, 2.6rem);
+  font-weight:700;
+  color:var(--rosa-fuerte);
+  letter-spacing:2px;
+}
+
+.zona-pastel{
+  display:flex;
+  justify-content:center;
+}
+
+.pastel{
+  position:relative;
+  width:240px;
+}
+
+.piso{
+  border-radius:14px;
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,0.08);
+}
+
+.piso-1{
+  height:70px;
+  background:linear-gradient(180deg, var(--rosa-pastel), var(--rosa-fuerte));
+}
+
+.piso-2{
+  height:55px;
+  width:85%;
+  margin:0 auto;
+  background:linear-gradient(180deg, var(--lila-suave), var(--lila));
+  margin-top:-6px;
+}
+
+.glaseado{
+  height:18px;
+  background:var(--blanco);
+  border-radius:50px;
+  margin-top:-10px;
+  position:relative;
+  z-index:2;
+  box-shadow:0 4px 8px rgba(0,0,0,0.06);
+}
+
+.velas{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:-4px;
+  position:relative;
+  z-index:3;
+}
+
+.vela{
+  width:6px;
+  height:34px;
+  background:repeating-linear-gradient(180deg, var(--dorado) 0 6px, var(--blanco) 6px 12px);
+  border-radius:3px;
+  position:relative;
+}
+
+.llama{
+  position:absolute;
+  top:-16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:10px;
+  height:16px;
+  background:radial-gradient(circle at 50% 70%, #fff59a, var(--dorado) 60%, #ff8a3d 100%);
+  border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+  animation:parpadeo-llama 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 0 6px rgba(255,180,60,0.8));
+}
+
+.vela:nth-child(2) .llama{animation-delay:0.2s;}
+.vela:nth-child(3) .llama{animation-delay:0.4s;}
+.vela:nth-child(4) .llama{animation-delay:0.1s;}
+.vela:nth-child(5) .llama{animation-delay:0.3s;}
+
+@keyframes parpadeo-llama{
+  0%,100%{transform:translateX(-50%) rotate(-3deg) scale(1);}
+  50%{transform:translateX(-50%) rotate(3deg) scale(1.12);}
+}
+
+/* Vela apagada: al hacer clic la llama se apaga y sale humito */
+.vela{cursor:pointer;}
+
+.vela .llama{
+  transition:opacity 0.3s ease, transform 0.3s ease;
+}
+
+.vela.apagada .llama{
+  opacity:0;
+  transform:translateX(-50%) scale(0.3);
+  animation:none;
+}
+
+.humo{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:6px;
+  background:rgba(150,150,150,0.5);
+  border-radius:50%;
+  pointer-events:none;
+  animation:subir-humo 1.2s ease-out forwards;
+}
+
+@keyframes subir-humo{
+  0%{opacity:0.7; transform:translateX(-50%) translateY(0) scale(1);}
+  100%{opacity:0; transform:translateX(-50%) translateY(-26px) scale(2.4);}
+}
+
+.mensaje-deseo{
+  text-align:center;
+  margin-top:1.5rem;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.2rem;
+  color:var(--rosa-fuerte);
+  opacity:0;
+  transition:opacity 0.6s ease;
+}
+
+.mensaje-deseo.visible{opacity:1;}
+
+
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:2.5rem 1rem 3rem;
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.15rem;
+  color:var(--texto);
+  opacity:0.85;
+}
+
+
+.revelar{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+
+.revelar.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media (max-width:380px){
+  .titulo-principal{font-size:1.8rem;}
+  .sobre{height:170px;}
+  .carta-papel{width:250px; min-height:300px; padding:1.2rem 1rem;}
+  .sobre.abierto .carta-papel{transform:translate(-50%, -195px) scale(1);}
+  .carta-texto{font-size:1.15rem;}
+  .pastel{width:190px;}
+  .boton-sorpresa{padding:0.9rem 1.8rem; font-size:1rem;}
+}
+
+/* ---------- CELULARES (hasta 600px) ---------- */
+@media (max-width:600px){
+  .seccion{padding:2.5rem 1rem;}
+  .reproductor{padding:1.2rem; gap:0.8rem;}
+  .sobre{height:190px;}
+  .carta-papel{padding:1.4rem 1.1rem;}
+  .sobre.abierto .carta-papel{transform:translate(-50%, -210px) scale(1);}
+  .escena-carta{min-height:380px;}
+  .galeria{grid-template-columns:repeat(2, 1fr); gap:1rem;}
+  .contador{padding:1.5rem 1rem;}
+  .digitos-contador{letter-spacing:1px;}
+  .pastel{width:200px;}
+  .vela{height:28px;}
+  footer{font-size:1rem; padding:2rem 1rem 2.5rem;}
+}
+
+/* ---------- TABLETS (601px a 1024px) ---------- */
+@media (min-width:601px) and (max-width:1024px){
+  .seccion{padding:3.5rem 1.5rem; max-width:88%;}
+  .hero{padding:3rem 2rem;}
+  .escena-carta{min-height:440px;}
+  .sobre{width:360px; height:230px;}
+  .carta-papel{width:320px;}
+  .sobre.abierto .carta-papel{transform:translate(-50%, -240px) scale(1);}
+  .galeria{grid-template-columns:repeat(3, 1fr);}
+  .reproductor{max-width:480px;}
+  .pastel{width:260px;}
+  .contador{max-width:560px;}
+}
+
+/* ---------- ESCRITORIO / PANTALLAS GRANDES (desde 1025px) ---------- */
+@media (min-width:1025px){
+  .seccion{max-width:960px;}
+  .escena-carta{min-height:460px;}
+  .sobre{width:340px; height:230px;}
+  .galeria{grid-template-columns:repeat(4, 1fr); gap:1.8rem;}
+  .tarjeta-foto:hover{transform:translateY(-10px) rotate(-1deg) scale(1.04);}
+  .pastel{width:260px;}
+}
+
+/* ---------- PANTALLAS MUY ANCHAS (desde 1440px) ---------- */
+@media (min-width:1440px){
+  .seccion{max-width:1100px;}
+  .titulo-principal{font-size:4.6rem;}
+  .galeria{gap:2.2rem;}
+}
+
+/* ---------- ORIENTACIÓN HORIZONTAL EN CELULAR (poca altura) ---------- */
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .hero{min-height:auto; padding:3rem 1.2rem;}
+  .escena-carta{min-height:340px;}
+  .sobre.abierto .carta-papel{transform:translate(-50%, -170px) scale(0.9);}
+}
+</style>
+</head>
+<body>
+
+
+<div class="fondo-decorativo" id="fondoDecorativo" aria-hidden="true"></div>
+
+<!-- Contenedores para animaciones generadas por JS -->
+<div id="contenedor-confeti" aria-hidden="true"></div>
+<div id="contenedor-corazones" aria-hidden="true"></div>
+
+
+<section class="hero">
+  <h1 class="titulo-principal">🎉 ¡Feliz Cumpleaños, DANY! 🎂💖</h1>
+  <p class="subtitulo">Hoy el mundo se pinta de rosa, lila y dorado para celebrarte ✨</p>
+  <div class="flecha-scroll">⌄</div>
+</section>
+
+
+<section class="seccion" id="carta">
+  <h2 class="titulo-seccion revelar">Una cartita para ti 💌</h2>
+  <div class="escena-carta">
+    <div class="sobre" id="sobre">
+      <div class="sobre-cuerpo"></div>
+      <div class="sobre-solapa"></div>
+      <div class="sobre-sello">💗</div>
+
+      <div class="carta-papel" id="cartaPapel">
+        <p class="carta-texto">
+          Querida DANY,<br><br>
+          En un día tan especial como hoy quiero recordarte lo increíble que eres.
+          Gracias por tu luz, tu risa y tu cariño que alegran a quienes te rodean.
+          Que este nuevo capítulo esté lleno de aventuras, abrazos y muchos sueños cumplidos y que DIOS te 
+          de muchos años mas de vida y te continue bendiciendo!!!
+          <span class="corazoncito">💕</span>
+          <span class="carta-firma">Con todo mi cariño 💗</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <p class="pista-clic">👉 Toca el sobre para abrirlo</p>
+</section>
+
+
+<section class="seccion revelar">
+  <div class="zona-boton">
+    <button class="boton-sorpresa" id="btnSorpresa">Abrir mi sorpresa 💝</button>
+    <div class="mensaje-grande" id="mensajeGrande">
+      Que este nuevo año de vida esté lleno de felicidad, sueños cumplidos, sonrisas
+      y momentos inolvidables. ¡Feliz cumpleaños, DANY! 💖🎂✨
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion revelar">
+  <h2 class="titulo-seccion">Música para celebrar 🎵</h2>
+  <div class="reproductor">
+    <button class="btn-musica" id="btnPlay" aria-label="Reproducir música">▶</button>
+    <input type="range" class="control-volumen" id="controlVolumen" min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
+    <p class="nota-musica">Agrega tu canción favorita reemplazando "musica.mp3" en el código para activar el reproductor 🎶</p>
+    <audio id="audioMusica" src="Y2Mate.so - El que no baila no come bizcocho Goldi video oficial.mp3" loop></audio>
+  </div>
+</section>
+
+<!-- ============================================
+     GALERÍA DE FOTOS
+     ============================================ -->
+
+
+<!-- ============================================
+     CONTADOR DE TIEMPO
+     ============================================ -->
+<section class="seccion revelar">
+  <div class="contador">
+    <p class="etiqueta-contador">⏳ Llevamos celebrando a DANY desde que abriste esta página:</p>
+    <div class="digitos-contador" id="contadorTiempo">00:00:00</div>
+  </div>
+</section>
+
+<!-- ============================================
+     PASTEL ANIMADO
+     ============================================ -->
+<section class="seccion revelar">
+  <h2 class="titulo-seccion">Pide un deseo 🎂</h2>
+  <p class="pista-clic">👉 Toca cada vela para apagarla</p>
+  <div class="zona-pastel">
+    <div class="pastel">
+      <div class="velas">
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+      </div>
+      <div class="glaseado"></div>
+      <div class="piso piso-2"></div>
+      <div class="glaseado"></div>
+      <div class="piso piso-1"></div>
+    </div>
+  </div>
+  <p class="mensaje-deseo" id="mensajeDeseo">🌟 ¡Deseo cumplido, DANY! 🌟</p>
+</section>
+
+
+<footer>
+  Hecho con mucho cariño para mi amiguis DANY. 💕
+</footer>
+
+<script>
+/* ============================================================
+   SCRIPT PRINCIPAL
+   Organizado por funcionalidad:
+   1. Fondo decorativo (globos, flores, mariposas, estrellas, brillos)
+   2. Confeti (inicial y al interactuar)
+   3. Corazones flotantes continuos
+   4. Carta interactiva (abrir sobre)
+   5. Botón sorpresa
+   6. Reproductor de música
+   7. Velas: apagar al hacer clic
+   8. Contador de tiempo
+   9. Animación de aparición al hacer scroll
+   ============================================================ */
+
+/* ---------- 1. FONDO DECORATIVO ---------- */
+function crearFondoDecorativo(){
+  const contenedor = document.getElementById('fondoDecorativo');
+  const emojisDecorativos = ['🎈','🌸','🦋','⭐','💖','🎊','🌷','✨'];
+  const totalElementos = 18;
+
+  for(let i = 0; i < totalElementos; i++){
+    const el = document.createElement('div');
+    el.className = 'elemento-flotante';
+    el.textContent = emojisDecorativos[Math.floor(Math.random() * emojisDecorativos.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = Math.random() * 100 + 'vh';
+    el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+    el.style.animationDuration = (8 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 5) + 's';
+    contenedor.appendChild(el);
+  }
+
+  // Pequeños brillos dorados dispersos
+  const totalBrillos = 25;
+  for(let i = 0; i < totalBrillos; i++){
+    const brillo = document.createElement('div');
+    brillo.className = 'brillo';
+    brillo.style.left = Math.random() * 100 + 'vw';
+    brillo.style.top = Math.random() * 100 + 'vh';
+    brillo.style.animationDelay = (Math.random() * 3) + 's';
+    contenedor.appendChild(brillo);
+  }
+}
+
+/* ---------- 2. CONFETI ---------- */
+const coloresConfeti = ['#ff9ec4','#d9c2f0','#ffd9b8','#e8b84b','#fff0f5'];
+
+function lanzarConfeti(cantidad = 60){
+  const contenedor = document.getElementById('contenedor-confeti');
+  for(let i = 0; i < cantidad; i++){
+    const pieza = document.createElement('div');
+    pieza.className = 'pieza-confeti';
+    const tam = 6 + Math.random() * 8;
+    pieza.style.width = tam + 'px';
+    pieza.style.height = (tam * 0.4) + 'px';
+    pieza.style.left = Math.random() * 100 + 'vw';
+    pieza.style.background = coloresConfeti[Math.floor(Math.random() * coloresConfeti.length)];
+    pieza.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    pieza.style.animationDelay = (Math.random() * 0.8) + 's';
+    contenedor.appendChild(pieza);
+
+    // Limpieza tras la animación para no acumular nodos
+    setTimeout(() => pieza.remove(), 6000);
+  }
+}
+
+/* ---------- 3. CORAZONES FLOTANTES ---------- */
+function generarCorazonFlotante(){
+  const contenedor = document.getElementById('contenedor-corazones');
+  const corazon = document.createElement('div');
+  corazon.className = 'corazon-flotante';
+  corazon.textContent = ['💖','💕','💗','💝'][Math.floor(Math.random() * 4)];
+  corazon.style.left = Math.random() * 100 + 'vw';
+  corazon.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+  const duracion = 5 + Math.random() * 4;
+  corazon.style.animationDuration = duracion + 's';
+  contenedor.appendChild(corazon);
+  setTimeout(() => corazon.remove(), duracion * 1000);
+}
+
+// Genera corazones sutiles de fondo de forma continua
+setInterval(generarCorazonFlotante, 1400);
+
+/* ---------- 4. CARTA INTERACTIVA ---------- */
+const sobre = document.getElementById('sobre');
+let cartaAbiertaUnaVez = false;
+
+sobre.addEventListener('click', () => {
+  sobre.classList.toggle('abierto');
+  if(sobre.classList.contains('abierto') && !cartaAbiertaUnaVez){
+    cartaAbiertaUnaVez = true;
+    lanzarConfeti(50);
+    for(let i = 0; i < 10; i++){
+      setTimeout(generarCorazonFlotante, i * 150);
+    }
+  }
+});
+
+/* ---------- 5. BOTÓN SORPRESA ---------- */
+const btnSorpresa = document.getElementById('btnSorpresa');
+const mensajeGrande = document.getElementById('mensajeGrande');
+
+btnSorpresa.addEventListener('click', () => {
+  lanzarConfeti(90);
+  for(let i = 0; i < 20; i++){
+    setTimeout(generarCorazonFlotante, i * 100);
+  }
+  mensajeGrande.classList.add('visible');
+  mensajeGrande.scrollIntoView({ behavior:'smooth', block:'center' });
+});
+
+/* ---------- 6. REPRODUCTOR DE MÚSICA ---------- */
+const audio = document.getElementById('audioMusica');
+const btnPlay = document.getElementById('btnPlay');
+const controlVolumen = document.getElementById('controlVolumen');
+
+audio.volume = controlVolumen.value;
+
+btnPlay.addEventListener('click', () => {
+  if(audio.paused){
+    audio.play().catch(() => {
+      // Si no hay archivo de música cargado, evitamos que rompa la página
+      console.log('Agrega tu archivo de música (musica.mp3) para activar el reproductor.');
+    });
+    btnPlay.textContent = '⏸';
+  } else {
+    audio.pause();
+    btnPlay.textContent = '▶';
+  }
+});
+
+controlVolumen.addEventListener('input', () => {
+  audio.volume = controlVolumen.value;
+});
+
+/* ---------- 7. VELAS: APAGAR AL HACER CLIC ---------- */
+const velas = document.querySelectorAll('.vela');
+const mensajeDeseo = document.getElementById('mensajeDeseo');
+
+velas.forEach(vela => {
+  vela.addEventListener('click', () => {
+    if(vela.classList.contains('apagada')) return; // ya está apagada
+
+    vela.classList.add('apagada');
+
+    // Pequeño humito al apagarse
+    const humo = document.createElement('div');
+    humo.className = 'humo';
+    vela.appendChild(humo);
+    setTimeout(() => humo.remove(), 1200);
+
+    // Si todas las velas están apagadas, mostramos el mensaje de deseo
+    const todasApagadas = Array.from(velas).every(v => v.classList.contains('apagada'));
+    if(todasApagadas){
+      mensajeDeseo.classList.add('visible');
+      lanzarConfeti(40);
+    }
+  });
+});
+
+/* ---------- 8. CONTADOR DE TIEMPO ---------- */
+const inicio = Date.now();
+const contadorTiempo = document.getElementById('contadorTiempo');
+
+function actualizarContador(){
+  const transcurrido = Math.floor((Date.now() - inicio) / 1000);
+  const horas = String(Math.floor(transcurrido / 3600)).padStart(2, '0');
+  const minutos = String(Math.floor((transcurrido % 3600) / 60)).padStart(2, '0');
+  const segundos = String(transcurrido % 60).padStart(2, '0');
+  contadorTiempo.textContent = `${horas}:${minutos}:${segundos}`;
+}
+
+setInterval(actualizarContador, 1000);
+
+/* ---------- 9. APARICIÓN AL HACER SCROLL ---------- */
+const elementosRevelar = document.querySelectorAll('.revelar');
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach(entrada => {
+    if(entrada.isIntersecting){
+      entrada.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+elementosRevelar.forEach(el => observador.observe(el));
+
+/* ---------- INICIALIZACIÓN ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  crearFondoDecorativo();
+  // Confeti de bienvenida al cargar la página
+  lanzarConfeti(80);
+  actualizarContador();
+});
+</script>
+
+</body>
+</html>
